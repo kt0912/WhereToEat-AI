@@ -22,7 +22,10 @@ export interface ApiHandlerResult<T = Record<string, unknown>> {
 }
 
 function getConfiguredApiKey(): string | null {
-  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  const runtimeEnv = (
+    globalThis as { process?: { env?: Record<string, string | undefined> } }
+  ).process?.env;
+  const apiKey = runtimeEnv?.GEMINI_API_KEY?.trim();
   if (!apiKey || apiKey === 'GEMINI_API_KEY' || apiKey === 'MY_GEMINI_API_KEY') {
     return null;
   }
