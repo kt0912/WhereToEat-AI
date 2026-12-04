@@ -141,27 +141,21 @@ async function generateRecommendationsWithRetry(
   count: number
 ): Promise<ParsedRecommendationResult> {
   const modelsToTry = [
-    'gemini-4-hydrogen',
-    'gemini-4-hydrogen',
     'gemini-3.1-flash-lite',
-    'gemini-4-hydrogen',
+    'gemini-3.1-flash-lite',
+    'gemini-3.1-flash-lite',
     'gemini-3.1-flash-lite',
   ];
-  const backoffsMs = [600, 1000, 1500, 2000];
+  const backoffsMs = [600, 1000, 1500];
   let lastError: unknown;
 
   for (let attempt = 0; attempt < modelsToTry.length; attempt++) {
     const model = modelsToTry[attempt];
     try {
-      const config =
-        model === 'gemini-4-hydrogen'
-          ? {
-              thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-              responseMimeType: 'application/json',
-            }
-          : {
-              responseMimeType: 'application/json',
-            };
+      const config = {
+        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+        responseMimeType: 'application/json',
+      };
 
       const response = await runWithTimeout(
         ai.models.generateContent({
@@ -283,7 +277,7 @@ async function fetchNearbyLandmarksWithGps(
   try {
     const response = await runWithTimeout(
       ai.models.generateContent({
-        model: 'gemini-4-hydrogen',
+        model: 'gemini-3.1-flash-lite',
         contents: [
           `使用者目前 GPS 座標為緯度 ${latitude.toFixed(5)}、經度 ${longitude.toFixed(5)}。`,
           '請找出這個位置所在區域名稱，以及方圓 1 公里內最明顯、同學常用來定位的地標（例如捷運站、大學校門、知名市場、大型地標或商圈路口，4 至 5 個）。',
@@ -319,21 +313,20 @@ async function fetchNearbyLandmarksWithGps(
     console.warn(`[/api/nearby-landmarks] Maps grounding fallback: ${info.message}`);
   }
 
-  const fallbackModels = ['gemini-4-hydrogen', 'gemini-3.1-flash-lite', 'gemini-4-hydrogen'];
+  const fallbackModels = [
+    'gemini-3.1-flash-lite',
+    'gemini-3.1-flash-lite',
+    'gemini-3.1-flash-lite',
+  ];
   let lastErr: unknown;
 
   for (let i = 0; i < fallbackModels.length; i++) {
     const model = fallbackModels[i];
     try {
-      const config =
-        model === 'gemini-4-hydrogen'
-          ? {
-              thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-              responseMimeType: 'application/json',
-            }
-          : {
-              responseMimeType: 'application/json',
-            };
+      const config = {
+        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+        responseMimeType: 'application/json',
+      };
 
       const fallbackResponse = await runWithTimeout(
         ai.models.generateContent({
