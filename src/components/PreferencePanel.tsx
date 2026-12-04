@@ -131,10 +131,10 @@ export const PreferencePanel: React.FC<PreferencePanelProps> = ({
             type="text"
             value={location}
             onChange={(e) => onLocationChange(e.target.value)}
-            placeholder="例如：台北市中正區羅斯福路四段1號、捷運公館站..."
+            placeholder="例如：屏東大學民生校區、台北市中正區羅斯福路四段1號..."
             maxLength={80}
             aria-invalid={Boolean(validationError)}
-            aria-describedby={validationError ? 'location-error' : undefined}
+            aria-describedby={validationError ? 'location-error location-hint' : 'location-hint'}
             className={`mt-2 w-full min-h-[44px] rounded-xl border bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#A8A29E] transition-colors focus:bg-white focus:outline-none focus:ring-2 ${
               validationError
                 ? 'border-[#B91C1C] focus:ring-[#B91C1C]/30'
@@ -148,8 +148,12 @@ export const PreferencePanel: React.FC<PreferencePanelProps> = ({
             </p>
           )}
 
+          <p id="location-hint" className="mt-1.5 text-xs leading-relaxed text-[#78716C]">
+            提示：GPS 定位結果不一定完全精確，可改為手動輸入目前所在地址或位置（例如：屏東大學民生校區）。
+          </p>
+
           {geoNote && !validationError && (
-            <p className="mt-1.5 text-xs text-[#2B5B6C]">{geoNote}</p>
+            <p className="mt-1 text-xs text-[#2B5B6C]">{geoNote}</p>
           )}
 
           {isLoadingShortcuts && (

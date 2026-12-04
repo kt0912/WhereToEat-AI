@@ -35,7 +35,7 @@ export const RecommendationList: React.FC<RecommendationListProps> = ({
       className="rounded-2xl border border-[#E7E3DC] bg-white p-6 sm:p-7"
     >
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#EFECE6] pb-4">
-        <div>
+        <div className="min-w-0 flex-1">
           <p className="text-xs font-medium text-[#78716C] tabular-nums">
             {isSampleData
               ? `示範顯示店家 · ${locationLabel}`
@@ -47,6 +47,9 @@ export const RecommendationList: React.FC<RecommendationListProps> = ({
           >
             顯示店家（共 {items.length} 家）
           </h2>
+          <p className="mt-1.5 text-xs leading-relaxed text-[#78716C]">
+            提示：店家地圖與營業資訊可能尚未即時更新，建議出發前先電話確認地址與營業狀況再前往。
+          </p>
         </div>
 
         <button
