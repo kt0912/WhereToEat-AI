@@ -28,7 +28,7 @@ const PORT = Number(process.env.PORT) || 3000;
 
 function createGeminiClient(): GoogleGenAI | null {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
-  if (!apiKey || apiKey === 'WhereToEat_API_KEY') {
+  if (!apiKey || apiKey === 'GEMINI_API_KEY') {
     return null;
   }
   return new GoogleGenAI({
