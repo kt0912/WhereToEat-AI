@@ -2,19 +2,19 @@ import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
 import type {
   NearbyLandmarksResponse,
   RecommendRequestPayload,
-} from '../types/dining';
+} from '../types/dining.js';
 import {
   BUDGET_TIERS,
   DIETARY_OPTIONS,
   DINING_STYLE_OPTIONS,
   validateRecommendInput,
-} from '../utils/rouletteMath';
+} from '../utils/rouletteMath.js';
 import {
   type ParsedRecommendationResult,
   parseGeminiErrorInfo,
   parseNearbyLandmarksText,
   parseRecommendationsJson,
-} from '../utils/geminiHelpers';
+} from '../utils/geminiHelpers.js';
 
 export interface ApiHandlerResult<T = Record<string, unknown>> {
   status: number;
@@ -545,3 +545,28 @@ export async function handleRecommendRequest(
     };
   }
 }
+
+export interface ServerlessRequest {
+  method?: string;
+  body?: unknown;
+}
+
+export interface ServerlessResponse {
+  setHeader?: (name: string, value: string) => void;
+  status: (code: number) => ServerlessResponse;
+  json: (body: unknown) => void;
+}
+
+export function parseServerlessBody(req: ServerlessRequest): { ok: true; data: unknown } | { ok: false } {
+  try {
+    const raw = req.body;
+    if (typeof raw === 'string') {
+      const trimmed = raw.trim();
+      return { ok: true, data: trimmed ? JSON.parse(trimmed) : {} };
+    }
+    return { ok: true, data: raw ?? {} };
+  } catch {
+    return { ok: false };
+  }
+}
+

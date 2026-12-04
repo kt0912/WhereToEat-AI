@@ -1,13 +1,13 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "module": "ESNext",
-    "moduleResolution": "bundler",
+    "rootDir": "..",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
     "lib": ["ES2022", "DOM"],
     "types": [],
     "skipLibCheck": true,
     "isolatedModules": true,
-    "allowImportingTsExtensions": true,
     "noEmit": true
   },
   "include": [

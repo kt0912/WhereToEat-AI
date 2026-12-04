@@ -6,7 +6,7 @@ import type {
   DiningStyleOption,
   MealRecommendation,
   RecommendRequestPayload,
-} from '../types/dining';
+} from '../types/dining.js';
 
 export const BUDGET_TIERS: BudgetTier[] = [
   {

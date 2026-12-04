@@ -1,5 +1,5 @@
-import type { MealRecommendation, NearbyLandmarksResponse } from '../types/dining';
-import { buildStoreMapQuery, computeTravelMetrics } from './rouletteMath';
+import type { MealRecommendation, NearbyLandmarksResponse } from '../types/dining.js';
+import { buildStoreMapQuery, computeTravelMetrics } from './rouletteMath.js';
 
 export interface ParsedGeminiError {
   status?: number;
