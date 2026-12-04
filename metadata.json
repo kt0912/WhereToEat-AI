@@ -1,0 +1,6 @@
+{
+  "name": "今天吃什麼？智慧決策轉盤",
+  "description": "依預算、飲食限制與目前位置，由 AI 推薦 3 家餐點並透過互動式轉盤抽出今日美食決定。",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
