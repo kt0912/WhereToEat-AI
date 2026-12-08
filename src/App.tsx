@@ -4,6 +4,7 @@
  */
 
 import { useEffect, useRef, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { AlertCircle } from 'lucide-react';
 import { Header } from './components/Header';
 import { PreferencePanel } from './components/PreferencePanel';
@@ -496,6 +497,7 @@ export default function App() {
           <span>實際營業與菜單價格請以現場或地圖標示為準</span>
         </div>
       </footer>
+      <Analytics />
     </div>
   );
 }
